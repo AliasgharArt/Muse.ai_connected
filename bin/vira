@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Used by Claude Code's Bash tool (Git Bash on Windows) and on Linux/macOS.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -x "$ROOT/.venv/Scripts/python.exe" ]; then PY="$ROOT/.venv/Scripts/python.exe"; else PY="$ROOT/.venv/bin/python"; fi
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" -m vira "$@"
