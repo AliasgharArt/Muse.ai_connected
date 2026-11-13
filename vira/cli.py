@@ -51,7 +51,7 @@ def _attach(store: Store, item_id: str, files: list[Path], kind: str, desc: str)
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(prog="vira", description="Vira Bridge — content scout for vira_nno / Bodhi")
+    ap = argparse.ArgumentParser(prog="vira", description="Vira Bridge — content scout for vira_nno / Claude Duet")
     ap.add_argument("--config")
     sub = ap.add_subparsers(dest="cmd", required=True)
 

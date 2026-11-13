@@ -1,7 +1,7 @@
 """Local content library: projects registry, content items, and daily summaries.
 
 Everything lives under ``data_dir`` on the user's machine. Local paths are kept here
-for Claude's use but are NEVER included in what is sent to Bodhi (see ``public_item``).
+for Claude's use but are NEVER included in what is sent to Claude Duet (see ``public_item``).
 """
 from __future__ import annotations
 

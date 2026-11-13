@@ -2,14 +2,20 @@
 # این فایل را به config.yaml کپی کن (install.ps1 خودش این کار را می‌کند) و مقدارها را عوض کن.
 # config.yaml در گیت ثبت نمی‌شود.
 
-# جیمیلی که گزارش از آن ارسال می‌شود و به آن می‌رسد (بودی این صندوق را می‌خواند)
+# روش تحویل:
+#   drive  = فقط پوشه‌ی Google Drive (Claude Duet از آنجا می‌خواند) — پیش‌فرض
+#   email  = فقط ایمیل
+#   drive,email = هر دو
+delivery: drive
+
+# (فقط اگر delivery شامل email باشد) جیمیلی که گزارش از آن ارسال می‌شود و به آن می‌رسد
 gmail:
   address: "YOUR_GMAIL@gmail.com"
   to: "YOUR_GMAIL@gmail.com"
   # رمز اپ (App Password) اینجا نوشته نمی‌شود؛ install.ps1 آن را در Windows Credential Manager ذخیره می‌کند.
 
-# پوشه‌ی Google Drive for Desktop که فایل‌های حجیم در آن کپی می‌شوند و خودکار سینک می‌شوند.
-# خالی بگذاری = فقط ضمیمه‌ی ایمیل (حداکثر حدود ۱۸ مگابایت)
+# پوشه‌ی Google Drive for Desktop: کتابخانه‌ی محتوا که Claude Duet آن را می‌خواند.
+# Google Drive for Desktop آن را خودکار سینک می‌کند.
 drive_folder: "G:/My Drive/vira_nno_library"
 
 # جایی که کتابخانه‌ی محلی، لاگ‌ها و فایل‌های موقت نگه داشته می‌شوند

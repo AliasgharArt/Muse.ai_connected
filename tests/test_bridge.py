@@ -99,7 +99,7 @@ def test_build_report_excludes_private_and_paths(env):
     assert str(roots) not in raw and "AcmeClientSite" not in raw and "project_path" not in raw
     assert "پروژه‌ی خصوصی" in raw  # generic private-work line written by code
     assert pkg.report["items"][0]["drive_path"] == f"vira_nno_library/{good['id']}/"
-    assert pkg.subject.startswith("[Bodhi Daily Report] ") and pkg.subject.endswith("Archive")
+    assert pkg.subject.startswith("[vira_nno Daily Report] ") and pkg.subject.endswith("Archive")
     # Drive copy happens only after approval
     assert not cfg.drive_folder.exists()
     pkg.copy_to_drive()
@@ -150,3 +150,23 @@ def test_test_mode_uses_sample_but_never_private(env):
     store.upsert_project(roots / "ForestScene", status="private")
     pkg = build(cfg, store, test=True)
     assert it["id"] not in pkg.item_ids
+
+
+def test_drive_delivery_for_duet(env, monkeypatch):
+    from vira import nightly
+    cfg, store, roots, img = env
+    assert cfg.delivery == {"drive"}
+    sent = []
+    monkeypatch.setattr(nightly.mailer, "send", lambda *a: sent.append(a))
+    it = _make_ready_item(store, roots, img)
+    assert nightly.deliver(cfg, store, "archive", preview=False) == "sent"
+    assert not sent  # no email in drive mode
+    d = cfg.drive_folder
+    idx = json.loads((d / "library_index.json").read_text(encoding="utf-8"))
+    assert it["id"] in idx["items"]
+    assert (d / it["id"] / "item.json").exists()
+    assert list((d / "reports").glob("*_archive.md")) and (d / "README_FOR_DUET.md").exists()
+    assert store.get_item(it["id"])["status"] == "sent"
+    # test mode goes to _TEST only
+    assert nightly.deliver(cfg, store, "daily", preview=False, test=True) == "sent"
+    assert list((d / "_TEST" / "reports").glob("*.md"))

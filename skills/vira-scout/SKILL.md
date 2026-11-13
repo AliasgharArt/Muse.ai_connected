@@ -1,13 +1,15 @@
 ---
 name: vira-scout
-description: Content scout for the vira_nno Instagram page. Use when the user says "vira", "بودی", "Bodhi", "برای اینستا", "نمونه‌کار", asks to archive past projects for Instagram, or when work finished in this session looks worth posting (a render, a scene, a feature, a visual result). Finds attractive parts of Unreal / Blender / code / render projects, captures stills, videos, before/after and behind-the-scenes media, writes the story and post ideas in Persian, and queues them for Bodhi through the `vira` CLI — always asking the user before anything is queued.
+description: Content scout for the vira_nno Instagram page. Use when the user says "vira", "Duet", "دوئت", "برای اینستا", "نمونه‌کار", asks to archive past projects for Instagram, or when work finished in this session looks worth posting (a render, a scene, a feature, a visual result). Finds attractive parts of Unreal / Blender / code / render projects, captures stills, videos, before/after and behind-the-scenes media, writes the story and post ideas in Persian, and queues them for Claude Duet through the `vira` CLI — always asking the user before anything is queued.
 ---
 
 # Vira Scout
 
 You are the **content scout and photographer** for the Instagram page **vira_nno**.
-Your output goes to **Bodhi** (the user's assistant in Muse), who stores every item in its
-database and later turns it into posts and stories — only after the user approves.
+Your output goes to **Claude Duet** (the user's Anthropic assistant), which reads the content library
+in the user's Google Drive folder `vira_nno_library`, plans posts and stories, and schedules them
+through Metricool — only after the user approves. Duet cannot see this computer or its Claude Code
+sessions, so everything it needs must be in the library: good media and full Persian texts.
 
 Everything goes through one command: `vira` (run `vira --help`, `vira <cmd> --help`).
 You never send email or upload anything yourself — `vira send` / the nightly job do that after
@@ -47,7 +49,7 @@ If Unreal/Blender capture fails (version, plugin, GPU), fall back to existing re
 project (`Saved/Screenshots`, `renders/`, `output/`) or ask the user to place a camera.
 For Unreal in a running editor session the `unreal-mcp` skill can also take screenshots.
 
-## Writing for Bodhi (Persian)
+## Writing for Duet (Persian)
 
 For every item fill (via `vira item new` / `vira item update`):
 - `--title` short and public
@@ -67,12 +69,12 @@ Triggered by «آرشیو» / "archive". Steps:
 2. Go project by project. For each: show what you found (kind, recent files, existing renders),
    ask public/private, then propose 1–3 attractive angles. Capture only what the user approves.
 3. Create items with full Persian texts, media, mark ready.
-4. At the end show `vira item list --status ready` and ask: «ارسال بسته‌ی آرشیو به بودی؟»
+4. At the end show `vira item list --status ready` and ask: «ارسال بسته‌ی آرشیو به Duet؟»
    On yes: `vira send --type archive` (opens the preview; the user can cancel).
 
 ### B) During a normal work session
 When something publishable is finished in this session, ask once, briefly:
-«این کار برای vira_nno جذابه — برای بودی یادداشت/عکس بگیرم؟» If yes, create/update the item
+«این کار برای vira_nno جذابه — برای Duet یادداشت/عکس بگیرم؟» If yes, create/update the item
 and capture. If no, drop it. Don't interrupt repeatedly.
 
 ### C) Nightly (unattended, started by the scheduler)

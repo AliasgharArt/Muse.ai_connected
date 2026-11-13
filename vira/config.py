@@ -32,6 +32,16 @@ class Config:
         return g.get("to") or g.get("address", "")
 
     @property
+    def delivery(self) -> set[str]:
+        """'drive' (Claude Duet reads the Drive folder), 'email', or both: 'drive,email'."""
+        v = str(self.raw.get("delivery") or "drive")
+        modes = {m.strip() for m in v.replace("+", ",").split(",") if m.strip()}
+        bad = modes - {"drive", "email"}
+        if bad or not modes:
+            raise SystemExit(f"delivery must be drive, email or drive,email (got {v!r})")
+        return modes
+
+    @property
     def drive_folder(self) -> Path | None:
         v = self.raw.get("drive_folder")
         return Path(os.path.expanduser(v)) if v else None

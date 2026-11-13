@@ -8,7 +8,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from . import mailer
+from . import drive, mailer
 from .config import REPO_ROOT, Config
 from .discover import discover, mark_scanned
 from .preview import run_preview
@@ -71,10 +71,16 @@ def deliver(cfg: Config, store: Store, kind: str = "daily", scan: dict | None = 
     if dry_run:
         log(cfg, f"dry-run: package at {pkg.dir}")
         return "dry-run"
-    if not test:
-        pkg.copy_to_drive()
-    mailer.send(cfg, pkg)
-    log(cfg, f"sent: {pkg.subject} ({len(pkg.item_ids)} items)")
+    modes = cfg.delivery
+    if "drive" in modes:
+        path = drive.deliver(cfg, pkg, test=test)
+        log(cfg, f"delivered to Drive for Claude Duet: {path}")
+    if "email" in modes:
+        if "drive" not in modes and not test:
+            pkg.copy_to_drive()
+        mailer.send(cfg, pkg)
+        log(cfg, f"emailed: {pkg.subject}")
+    log(cfg, f"delivered {len(pkg.item_ids)} items")
     if not test:
         for item_id in pkg.item_ids:
             it = store.get_item(item_id)

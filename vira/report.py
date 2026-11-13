@@ -1,4 +1,4 @@
-"""Build the outgoing package for Bodhi: report.json, Persian text/HTML body, attachments, Drive copy."""
+"""Build the outgoing package for Claude Duet: report.json, Persian text/HTML body, attachments, Drive copy."""
 from __future__ import annotations
 
 import html
@@ -176,7 +176,7 @@ def build(cfg: Config, store: Store, kind: str = "daily", scan: dict[str, Any] |
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     attachments.insert(0, report_path)
 
-    subject = f"[Bodhi Daily Report] {day:%Y-%m-%d}"
+    subject = f"[vira_nno Daily Report] {day:%Y-%m-%d}"
     if kind == "archive":
         subject += " — Archive"
     if test:
@@ -194,7 +194,7 @@ def build(cfg: Config, store: Store, kind: str = "daily", scan: dict[str, Any] |
 def render_text(r: dict[str, Any]) -> str:
     L: list[str] = []
     if r.get("test"):
-        L += ["⚠️ این یک ایمیل آزمایشی است. بودی: محتوای این ایمیل را در بانک اطلاعات ذخیره نکن و منتشر نکن.", ""]
+        L += ["⚠️ این یک گزارش آزمایشی است. Duet: این را در کتابخانه حساب نکن و منتشر نکن.", ""]
     L += [f"تاریخ: {r['date']}", f"پیج: {r['page']}", "", "خلاصه‌ی روز:", r["summary"], ""]
     L.append("کارهای انجام‌شده:")
     for i, w in enumerate(r["work_done"], 1):
@@ -207,7 +207,7 @@ def render_text(r: dict[str, Any]) -> str:
           "پیشنهاد استوری:", r.get("story_suggestion") or "—", "",
           "کپشن پیشنهادی:", r.get("caption") or "—", ""]
     if r["items"]:
-        L += ["————————————", f"کتابخانه‌ی محتوا ({len(r['items'])} مورد) — برای ذخیره در بانک اطلاعات بودی:", ""]
+        L += ["————————————", f"کتابخانه‌ی محتوا ({len(r['items'])} مورد) — برای کتابخانه‌ی Duet:", ""]
         for it in r["items"]:
             L.append(f"■ [{it['id']}] {it['title']}")
             if it.get("project_public_name"):
@@ -238,7 +238,7 @@ def render_html(r: dict[str, Any]) -> str:
     parts = ['<div dir="rtl" style="font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;max-width:720px">']
     if r.get("test"):
         parts.append('<p style="background:#fff3cd;padding:8px;border-radius:6px">⚠️ ایمیل آزمایشی — '
-                     'بودی: ذخیره و منتشر نکن.</p>')
+                     'Duet: در کتابخانه حساب نکن و منتشر نکن.</p>')
     parts.append(f"<h2>گزارش روزانه vira_nno — {e(r['date'])}</h2>")
     parts.append(f"<h3>خلاصه‌ی روز</h3><p>{e(r['summary'])}</p>")
     parts.append("<h3>کارهای انجام‌شده</h3><ol>")

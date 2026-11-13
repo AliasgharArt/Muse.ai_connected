@@ -1,6 +1,6 @@
 # Vira Bridge installer for Windows.
 # Run from the repo folder in PowerShell:
-#   powershell -ExecutionPolicy Bypass -File .\install.ps1 -GmailAddress you@gmail.com
+#   powershell -ExecutionPolicy Bypass -File .\install.ps1
 param(
     [string]$GmailAddress = "",
     [string]$Time = "21:00",
@@ -43,15 +43,20 @@ if (-not (Test-Path "config.yaml")) {
     if ($ue) { $cfg = $cfg -replace 'unreal_editor: ".*"', ("unreal_editor: `"" + $ue.FullName.Replace('\', '/') + "`"") }
     $drive = Get-PSDrive -PSProvider FileSystem | Where-Object { Test-Path (Join-Path $_.Root "My Drive") } | Select-Object -First 1
     if ($drive) { $cfg = $cfg -replace 'drive_folder: ".*"', ("drive_folder: `"" + $drive.Root.Replace('\', '/') + "My Drive/vira_nno_library`"") }
-    else { Warn "Google Drive for Desktop not found. Install it, or leave drive_folder empty (attachments only)." }
+    else { Warn "Google Drive for Desktop not found. Install it and set drive_folder in config.yaml - Claude Duet reads that folder." }
     [System.IO.File]::WriteAllText((Join-Path $Root "config.yaml"), $cfg, (New-Object System.Text.UTF8Encoding $false))
 }
 Write-Host "    Opening config.yaml - set project_roots to your project folders, then save and close."
 Start-Process notepad.exe "config.yaml" -Wait
 
-Step "Gmail App Password (stored in Windows Credential Manager, not in any file)"
-Write-Host "    Create one at https://myaccount.google.com/apppasswords (2-Step Verification must be on)."
-& $VPy -m vira secret set
+$cfgText = Get-Content "config.yaml" -Raw -Encoding UTF8
+if ($cfgText -match "(?m)^delivery:.*email") {
+    Step "Gmail App Password (stored in Windows Credential Manager, not in any file)"
+    Write-Host "    Create one at https://myaccount.google.com/apppasswords (2-Step Verification must be on)."
+    & $VPy -m vira secret set
+} else {
+    Step "Delivery: Google Drive folder for Claude Duet (no email password needed)"
+}
 
 Step "Adding 'vira' command to your PATH"
 $bin = Join-Path $Root "bin"
@@ -80,4 +85,4 @@ if (-not $SkipTask) {
 Step "Test: building a TEST report (not sent)"
 & $VPy -m vira build --test | Select-Object -First 3
 Write-Host "`nDone. Next: open Claude Code anywhere and say:  vira archive" -ForegroundColor Green
-Write-Host "Send a test email now with:  vira send --test" -ForegroundColor Green
+Write-Host "Send a test delivery now with:  vira send --test   (goes to vira_nno_library/_TEST)" -ForegroundColor Green

@@ -1,17 +1,15 @@
 # راهنمای نصب روی ویندوز
 
-حدود ۱۵ دقیقه طول می‌کشد. فقط یک بار.
+حدود ۱۵ دقیقه. فقط یک بار.
 
 ## قبل از شروع
 
 1. **Python** — از python.org نصب کن و تیک «Add Python to PATH» را بزن.
 2. **Git** و **Claude Code** — که احتمالاً داری.
-3. **Google Drive for Desktop** — از google.com/drive/download نصب کن و با همان جیمیل وارد شو.
-   بعد از نصب یک درایو (مثلاً `G:`) با پوشه‌ی `My Drive` ساخته می‌شود.
-4. **رمز اپ جیمیل (App Password)**:
-   - به myaccount.google.com/security برو و مطمئن شو **2-Step Verification** روشن است.
-   - به myaccount.google.com/apppasswords برو، یک اسم بنویس (مثلاً `Vira Bridge`) و **Create** بزن.
-   - رمز ۱۶ حرفی را جایی نگه دار؛ در مرحله‌ی نصب از تو پرسیده می‌شود. این رمز فقط در Windows Credential Manager ذخیره می‌شود، نه در فایل.
+3. **Google Drive for Desktop** — از google.com/drive/download نصب کن و با همان حساب گوگلی وارد شو
+   که به Claude وصل کرده‌ای. بعد از نصب یک درایو (مثلاً `G:`) با پوشه‌ی `My Drive` ساخته می‌شود.
+
+دیگر رمز اپ جیمیل لازم نیست؛ تحویل از طریق Drive است.
 
 ## نصب
 
@@ -19,21 +17,26 @@
 
 ```powershell
 cd D:\
-git clone https://github.com/Aliasghar708Art/Muse.ai_connected.git
+git clone https://github.com/AliasgharArt/Muse.ai_connected.git
 cd Muse.ai_connected
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -GmailAddress YOUR_GMAIL@gmail.com
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-نصب‌کننده این کارها را می‌کند:
+نصب‌کننده:
 - محیط Python و کتابخانه‌ها (و ffmpeg برای ویدیو) را نصب می‌کند.
 - `config.yaml` را می‌سازد و مسیر Blender، Unreal و Google Drive را خودکار پیدا می‌کند.
 - Notepad را باز می‌کند: زیر `project_roots` **مسیر پوشه‌های پروژه‌هایت** را بنویس، ذخیره کن و ببند.
-- رمز اپ جیمیل را می‌پرسد.
-- دستور `vira` را به سیستم اضافه می‌کند.
-- مهارت `vira-scout` را برای همه‌ی جلسه‌های Claude Code نصب می‌کند.
+- دستور `vira` و مهارت `vira-scout` را برای همه‌ی جلسه‌های Claude Code نصب می‌کند.
 - Scheduled Task ساعت ۲۱ را می‌سازد (ساعت ویندوز باید روی Tehran باشد).
 
 بعد از نصب PowerShell را ببند و دوباره باز کن.
+
+## راه‌اندازی Claude Duet
+
+1. در Duet یک کانال جدید بساز به اسم **vira_nno** (دکمه‌ی New channel).
+2. متن [duet-channel.md](duet-channel.md) را به‌عنوان دستورالعمل کانال بگذار (یا اولین پیام کانال کن).
+3. مطمئن شو Google Drive و Metricool در حساب Claude وصل هستند.
+4. اگر Duet اجازه‌ی کارهای زمان‌دار می‌دهد، از او بخواه هر شب ساعت ۲۱:۳۰ پوشه‌ی `vira_nno_library/reports` را چک کند.
 
 ## تست
 
@@ -41,8 +44,9 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -GmailAddress YOUR_GMAIL@
 vira send --test
 ```
 
-پیش‌نمایش باز می‌شود؛ «ارسال همین حالا» را بزن. یک ایمیل آزمایشی با موضوع
-`[Bodhi Daily Report] ... — TEST` به جیمیلت می‌رسد.
+پیش‌نمایش باز می‌شود؛ «ارسال همین حالا» را بزن. یک گزارش آزمایشی با دو نمونه در
+`vira_nno_library/_TEST/reports` قرار می‌گیرد. بعد از چند ثانیه (سینک Drive) به Duet بگو:
+«گزارش آزمایشی در vira_nno_library/_TEST/reports را بخوان و بگو چه پستی پیشنهاد می‌دهی.»
 
 ## Unreal
 

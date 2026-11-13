@@ -25,7 +25,7 @@ def _write_preview(pkg: Package, store: Store) -> Path:
         rows += "".join(f"<li>{f}</li>" for f in pkg.blocked)
         held = f'<div style="background:#fde2e1;padding:8px;border-radius:6px"><b>نگه داشته شد (ارسال نمی‌شود):</b><ul>{rows}</ul></div>'
     page = f"""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
-<title>پیش‌نمایش گزارش بودی</title></head><body style="font-family:Tahoma,sans-serif;background:#f6f6f6;padding:16px">
+<title>پیش‌نمایش گزارش vira_nno</title></head><body style="font-family:Tahoma,sans-serif;background:#f6f6f6;padding:16px">
 <h3>موضوع: {pkg.subject}</h3>{held}<div style="background:#fff;padding:12px;border-radius:8px">{pkg.html}</div>
 <h3>ضمیمه‌ها</h3><div>{imgs}</div></body></html>"""
     p = pkg.dir / "preview.html"
@@ -63,7 +63,7 @@ def _tk_dialog(pkg: Package, store: Store, minutes: float) -> str:
 
     result = {"v": "send"}
     root = tk.Tk()
-    root.title("Vira Bridge — گزارش بودی")
+    root.title("Vira Bridge — گزارش vira_nno")
     root.attributes("-topmost", True)
     root.geometry("520x520")
     frm = ttk.Frame(root, padding=12)
